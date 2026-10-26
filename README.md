@@ -10,6 +10,17 @@
 ## Done
 - git repo
 - metacentrum login, clonned repo
+- data layout on metacentrum:
+
+  ```
+  ~/thesis/
+    ├── data/                  <- real files
+    └── Bachelors_Thesis/      <- git repo
+    ├── data  ->  ~/thesis/data   (symbolic link)
+    ├── scripts/
+    └── ...
+    ```
+
 - hdf_archives.zip downloaded to metacentrum
 - hdf_metadata.csv, mask.png downloaded to my pc
 
