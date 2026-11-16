@@ -1,5 +1,6 @@
 # Bachelors_Thesis
 **Data**
+- TAASRAD19 Radar Sequences 2010-2019 HDF5
 - Version: 1.0.1
 - License: Creative Commons Attribution 4.0 International
 - Publisher: Zenodo
@@ -29,7 +30,7 @@
 - 1732 sequences
 - columns: `id` `start_datetime` `end_datetime` `run_length` `avg_cell_value` `tags`
 - `run_length` -> number of images
-- `avg_cell_value` -> 
+- `avg_cell_value` -> Average of all pixels in the sequence
 
 Mask
 
@@ -64,8 +65,45 @@ Mask
 - doesnt have any timestamp (read from the name of the file??)
 - float16
 - 0-43,9 (first image)
+![sample frame](results/sample_frame.png)
 
 ### inspect_day.py
 
-- mask: 179 333 valid pixels from 230 400, radar circle with radius 240 pixels -> cca 181 000 pixels -> 1 600 pixels inside the circle
-- 
+- 20180705.hdf5
+
+| id   | start_datetime | end_datetime | run_length | i0 | i1 | n_from_idx |
+| ---- | ---------- | ------------------- | --- | - | --- | --- |
+| 1343 | 2018-07-05 | 2018-07-05 23:55:00 | 288 | 0 | 287 | 288 | 
+
+- run_length: 24 * 12 = 288 -> no gap
+- i0: start frame index (start at 00:00)
+- i1: end frame index (end at 23:55)
+- n_from_idx: check with run_length (287 - 0 + 1 = 288)
+------
+- frames in CSV sequences: 288, all-zero inside mask: 0 
+- frames outside sequences: 0, all-zero inside mask: 0 
+- non-zero pixels outside mask, whole day: 287380 
+- max value inside mask, whole day: 52.5 
+- frames outside sequences with data (first 20): []
+- next -> find a day with gap
+
+### find_gap_day.py
+
+| id   | start_datetime | end_datetime | run_length |
+| ---- | ---------- | ------------------- | --- |
+| 588 | 2014-08-05 00:00:00 | 2014-08-05 08:45:00 | 106 |
+| 589 | 2014-08-05 15:05:00 | 2014-08-05 23:55:00 | 107 |
+
+- find 20140805.hdf5 is zip file on metacentrum
+- download it locally and run inspect_day.py on it
+
+### inspect_day.py on 20140805.hdf5 (day with a gap)
+
+- frames in file: 106 | frames in CSV sequences of this day: 213
+
+- frames in CSV sequences: 106, all-zero inside mask: 0
+- frames outside sequences: 0, all-zero inside mask: 0
+- non-zero pixels outside mask, whole day: 99274
+- max value inside mask, whole day: 52.5
+- frames outside sequences with data (first 20): []
+    

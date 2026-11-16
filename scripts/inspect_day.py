@@ -5,27 +5,34 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-path = Path(sys.argv[1])
+#path = Path(sys.argv[1])
+if len(sys.argv) > 1:
+    path = Path(sys.argv[1])
+else:
+    path = Path("../data/raw/20140805.hdf5")
 print(path)
 day = pd.to_datetime(path.stem, format="%Y%m%d")
+print(day)
 
-meta = pd.read_csv("data/raw/hdf_metadata.csv",
+meta = pd.read_csv("../data/raw/hdf_metadata.csv",
                    parse_dates=["start_datetime", "end_datetime"])
-#start on this day
+
 rows = meta[meta.start_datetime.dt.normalize() == day].copy()
-# frame index = minutes since midnight / 5 (hypothesis to be verified)
+# frame index = minutes since midnight / 5
 rows["i0"] = ((rows.start_datetime - day).dt.total_seconds() // 300).astype(int)
 rows["i1"] = ((rows.end_datetime - day).dt.total_seconds() // 300).astype(int)
 rows["n_from_idx"] = rows.i1 - rows.i0 + 1
 print(rows[["id", "start_datetime", "end_datetime", "run_length",
             "i0", "i1", "n_from_idx"]].to_string())
 
-mask = np.array(Image.open("data/raw/mask.png")) == 1
+mask = np.array(Image.open("../data/raw/mask.png")) == 1
 print("\nvalid pixels in mask:", int(mask.sum()), "of", mask.size)
 
 with h5py.File(path, "r") as f:
     ds = f["0"]
     n = ds.shape[0]
+    #the number of frames in the file with the number in CSV for this day
+    print("frames in file:", n, "| frames in CSV sequences of this day:", int(rows.run_length.sum()))
     nz_in = np.zeros(n, dtype=int)
     nz_out = np.zeros(n, dtype=int)
     vmax = np.zeros(n, dtype=float)
