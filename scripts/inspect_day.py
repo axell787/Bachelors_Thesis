@@ -5,11 +5,11 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-#path = Path(sys.argv[1])
-if len(sys.argv) > 1:
-    path = Path(sys.argv[1])
-else:
-    path = Path("../data/raw/20140805.hdf5")
+path = Path(sys.argv[1])
+#if len(sys.argv) > 1:
+#    path = Path(sys.argv[1])
+#else:
+#    path = Path("../data/raw/20140805.hdf5")
 print(path)
 day = pd.to_datetime(path.stem, format="%Y%m%d")
 print(day)
