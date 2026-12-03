@@ -107,3 +107,11 @@ Mask
 - max value inside mask, whole day: 52.5
 - frames outside sequences with data (first 20): []
     
+## Georeference, terrain data
+
+- grid of 480 x 480 pixels, projected in UTM 32 N coordinate system, with 500 m pixel size covering an area of 
+240 km of diameter (27 225 sq km) and centered at the radar site
+- The radar is located on Mt. Macaion (1,866m.a.s.l.), within
+a complex orographic environment in the center of the Italian Alps (N 46 29′18″, E 11 12′38″)
+-  (Franch, G., Maggio, V., Coviello, L. et al. TAASRAD19, a high-resolution weather radar reflectivity dataset for 
+precipitation nowcasting. Sci Data 7, 234 (2020). https://doi.org/10.1038/s41597-020-0574-8)
