@@ -107,7 +107,7 @@ Mask
 - max value inside mask, whole day: 52.5
 - frames outside sequences with data (first 20): []
     
-## Georeference, terrain data
+## Terrain data
 
 - grid of 480 x 480 pixels, projected in UTM 32 N coordinate system, with 500 m pixel size covering an area of 
 240 km of diameter (27 225 sq km) and centered at the radar site
@@ -115,3 +115,15 @@ Mask
 a complex orographic environment in the center of the Italian Alps (N 46 29′18″, E 11 12′38″)
 -  (Franch, G., Maggio, V., Coviello, L. et al. TAASRAD19, a high-resolution weather radar reflectivity dataset for 
 precipitation nowcasting. Sci Data 7, 234 (2020). https://doi.org/10.1038/s41597-020-0574-8)
+
+
+   
+- dem source: Copernicus DEM GLO-30, 15 tiles N45-N47 x E009-E013
+### ArcGIS PRO
+- mosaic To New Raster (32-bit float), then project raster to WGS 84 / UTM 32N (EPSG:32632),
+  bilinear resampling, 25 m cells, snapped to the radar grid.
+- radar grid: 480 x 480 cells of 500 m, cell edges x 549600-789600, y 5031500-5271500
+- 0.5 km: Aggregate, cell factor 20, operator MEAN (ignore NoData), 25 m -> 500 m
+- 2 km, 8 km: Aggregate MEAN of the 500 m field (factor 4 and 16), then Resample back to 500 m, bilinear
+- edge treatment: all computed on the radar grid + 16 km margin and cropped after
+

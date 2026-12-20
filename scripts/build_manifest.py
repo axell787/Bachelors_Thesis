@@ -4,13 +4,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 
-#command-line options
 ap = argparse.ArgumentParser()
-#gap (minutes) above which a new event starts
 ap.add_argument("--thr", type=int, default=30)
-#folder with the unpacked .hdf5 files
 ap.add_argument("--hdf5-dir", default=str(ROOT / "data/hdf5/hdf_archives"))
-#output manifest
 ap.add_argument("--out", default=str(ROOT / "manifests/manifest_sequences.csv"))
 args = ap.parse_args()
 
@@ -35,17 +31,14 @@ df["gap_before_min"] = gap
 df["event_id"] = (gap > args.thr).cumsum()
 df["n_windows"] = (df.run_length - 11).clip(lower=0)
 
-#check 1: no event may touch more than one partition
 leak = df.groupby("event_id").part.nunique()
 print("Events spanning more than one partition:", int((leak > 1).sum()))
 
-#check 2: every needed file must exist in the unpacked folder
 need = set(df.file)
 have = {p.name for p in Path(args.hdf5_dir).glob("*.hdf5")}
 print("Days needed:", len(need), "| files found:", len(have & need),
       "| missing:", sorted(need - have)[:10])
 
-#summary per partition
 print("\nThreshold:", args.thr, "min")
 print(df.groupby("part").agg(sequences=("id", "size"),
                              events=("event_id", "nunique"),
